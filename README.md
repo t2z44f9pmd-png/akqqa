@@ -2,8 +2,8 @@
 
 연봉과 남은 연차일수로 **세후 연차수당**을, 총급여와 카드·월세·연금저축 납입액으로 **연말정산 예상 환급액**을 계산하는 한국어 웹 계산기입니다.
 
-- **라이브 사이트**: https://t2z44f9pmd-png.github.io/yearend-calculators/
-- **저장소**: https://github.com/t2z44f9pmd-png/yearend-calculators
+- **라이브 사이트**: https://t2z44f9pmd-png.github.io/akqqa/
+- **저장소**: https://github.com/t2z44f9pmd-png/akqqa
 - 순수 HTML/CSS/JS 단일 파일. 외부 라이브러리·폰트·추적 스크립트가 없어 어디서나 그대로 동작합니다.
 
 ## 파일 구성
@@ -79,15 +79,15 @@ python3 -m http.server 8000
 ## 배포 (GitHub Pages)
 
 ```bash
-gh api --method POST /user/repos -f name=yearend-calculators -f description="연차수당·연말정산 계산기" -F homepage="https://t2z44f9pmd-png.github.io/yearend-calculators/" -F private=false
+gh api --method POST /user/repos -f name=akqqa -f description="연차수당·연말정산 계산기" -F homepage="https://t2z44f9pmd-png.github.io/akqqa/" -F private=false
 git push -u origin main
-gh api --method POST /repos/t2z44f9pmd-png/yearend-calculators/pages -f 'source[branch]=main' -f 'source[path]=/'
+gh api --method POST /repos/t2z44f9pmd-png/akqqa/pages -f 'source[branch]=main' -f 'source[path]=/'
 ```
 
-반영까지 1~2분 걸리며, `gh api /repos/t2z44f9pmd-png/yearend-calculators/pages` 로 상태(`status: built`)를 확인할 수 있습니다.
+반영까지 1~2분 걸리며, `gh api /repos/t2z44f9pmd-png/akqqa/pages` 로 상태(`status: built`)를 확인할 수 있습니다.
 
 ## 검색 노출 팁
 
 - Google Search Console·네이버 서치어드바이저에 사이트를 등록하고 `sitemap.xml`을 제출하세요.
 - 색인 요청 후 “연차수당 계산기”, “연말정산 환급액 계산기” 같은 검색어로 노출되기까지 보통 며칠~수 주가 걸립니다.
-- 사이트맵·canonical URL은 `https://t2z44f9pmd-png.github.io/yearend-calculators/` 기준으로 작성되어 있습니다. 도메인을 바꾸면 세 곳(`canonical`, `og:url`, `sitemap.xml`)을 함께 수정하세요.
+- 사이트맵·canonical URL은 `https://t2z44f9pmd-png.github.io/akqqa/` 기준으로 작성되어 있습니다. 도메인을 바꾸면 세 곳(`canonical`, `og:url`, `sitemap.xml`)을 함께 수정하세요.

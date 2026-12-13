@@ -2,14 +2,14 @@
 # 저장소가 준비된 뒤 실행: 확인 → 푸시 → GitHub Pages 활성화 → 상태 확인
 set -uo pipefail
 OWNER="t2z44f9pmd-png"
-REPO="yearend-calculators"
+REPO="akqqa"
 cd "$(dirname "$0")"
 
 echo "▶ 0/3 저장소 확인"
 if ! gh api "/repos/$OWNER/$REPO" >/dev/null 2>&1; then
   cat <<'MSG'
 ✗ 저장소를 볼 수 없습니다. 둘 중 하나입니다.
-  1) 아직 만들지 않음 → https://github.com/new 에서 이름 `yearend-calculators`, Public으로 생성
+  1) 아직 만들지 않음 → https://github.com/new 에서 이름 `akqqa`, Public으로 생성
   2) 만들었지만 Pickle 앱에 권한이 없음 → https://github.com/apps/pickle/installations/new
      (또는 GitHub → Settings → Applications → Pickle → Configure → Repository access에 저장소 추가)
 MSG
