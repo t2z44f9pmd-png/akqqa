@@ -1289,7 +1289,8 @@ function computeYearEnd(inp){
   const stdCredit = useRent ? 0 : STANDARD_CREDIT;
 
   const creditTotal = empCredit + pensionCredit + rentCredit + stdCredit;
-  const finalTax = Math.max(0, tax - creditTotal);
+  const creditApplied = Math.min(creditTotal, tax);
+  const finalTax = Math.max(0, tax - creditApplied);
 
   // 기납부세액: 직접 입력 또는 자동 추정
   const withheldAuto = baselineTax(gross, inp.deps, 0).total;
@@ -1303,7 +1304,7 @@ function computeYearEnd(inp){
     gross, earned, income, pensionDed, basicDed, card, deductionTotal,
     taxBase, tax, empCredit, pensionUsed, pensionRate, pensionCredit,
     rentEligible, rentBase, rentRate, rentCreditRaw, rentCredit, stdCredit, useRent,
-    creditTotal, finalTax, withheldAuto, withheld, withheldIsAuto: inp.withheldMode !== 'manual',
+    creditTotal, creditApplied, finalTax, withheldAuto, withheld, withheldIsAuto: inp.withheldMode !== 'manual',
     diff, localDiff, refundTotal, inclLocal: inp.inclLocal,
     marginal: marginalRate(taxBase)
   };
@@ -1321,7 +1322,11 @@ function renderYearEnd(){
     refundEl.textContent = '0원';
     $('#ye-result-label').textContent = '예상 환급액';
     $('#ye-refund-sub').textContent = '총급여를 입력하면 계산됩니다.';
-  } else if (displayRefund >= 0){
+  } else if (Math.abs(displayRefund) < 1){
+    refundEl.textContent = '0원';
+    $('#ye-result-label').textContent = '예상 환급액';
+    $('#ye-refund-sub').textContent = '결정세액과 기납부세액이 같아 환급·추가납부가 없습니다.';
+  } else if (displayRefund > 0){
     refundEl.textContent = won(displayRefund);
     refundEl.classList.add('refund');
     $('#ye-result-label').textContent = r.inclLocal ? '예상 환급액 (지방소득세 포함)' : '예상 환급액 (국세)';
@@ -1368,6 +1373,7 @@ function renderYearEnd(){
     <div class="row sub"><span class="k">− 연금계좌세액공제 (${(r.pensionRate * 100).toFixed(0)}%)</span><span class="v minus">${won(r.pensionCredit)}</span></div>
     <div class="row sub"><span class="k">− 월세액 세액공제 (${(r.rentRate * 100).toFixed(0)}%)</span><span class="v minus">${won(r.rentCredit)}</span></div>
     <div class="row sub"><span class="k">− 표준세액공제</span><span class="v minus">${won(r.stdCredit)}</span></div>
+    <div class="row"><span class="k">세액공제 적용액${r.creditTotal > r.tax ? ' (산출세액 한도)' : ''}</span><span class="v">${won(r.creditApplied)}</span></div>
     <div class="row total"><span class="k">결정세액</span><span class="v">${won(r.finalTax)}</span></div>
     <div class="row"><span class="k">기납부 세액${r.withheldIsAuto ? ' (자동 추정)' : ''}</span><span class="v">${won(r.withheld)}</span></div>
     <div class="row total"><span class="k">${r.diff >= 0 ? '환급액' : '추가납부액'} (국세)</span><span class="v ${r.diff >= 0 ? 'plus' : 'minus'}">${won(Math.abs(r.diff))}</span></div>
@@ -1379,8 +1385,8 @@ function renderYearEnd(){
     <ol>
       <li><b>과세표준</b><code>${won(r.gross)} − 근로소득공제 ${won(r.earned)} − 소득공제 ${won(r.deductionTotal)} = ${won(r.taxBase)}</code></li>
       <li><b>산출세액</b><code>${won(r.taxBase)} × 기본세율 − 누진공제 = ${won(r.tax)}</code></li>
-      <li><b>세액공제 합계</b><code>근로소득 ${won(r.empCredit)} + 연금 ${won(r.pensionCredit)} + 월세 ${won(r.rentCredit)} + 표준 ${won(r.stdCredit)} = ${won(r.creditTotal)}</code></li>
-      <li><b>결정세액</b><code>${won(r.tax)} − ${won(r.creditTotal)} = ${won(r.finalTax)}</code></li>
+      <li><b>세액공제 합계</b><code>근로소득 ${won(r.empCredit)} + 연금 ${won(r.pensionCredit)} + 월세 ${won(r.rentCredit)} + 표준 ${won(r.stdCredit)} = ${won(r.creditTotal)}${r.creditTotal > r.tax ? ' → 산출세액 한도 적용 ' + won(r.creditApplied) : ''}</code></li>
+      <li><b>결정세액</b><code>${won(r.tax)} − ${won(r.creditApplied)} = ${won(r.finalTax)}</code></li>
       <li><b>환급액</b><code>기납부 ${won(r.withheld)} − 결정세액 ${won(r.finalTax)} = ${won(r.diff)}</code></li>
     </ol>
   `;
@@ -1601,7 +1607,7 @@ $('#ye-copy').addEventListener('click', e => {
     '[연말정산 예상 환급액 계산 결과]',
     `· 총급여: ${won(r.gross)} / 부양가족 ${inp.deps}명`,
     `· 과세표준: ${won(r.taxBase)} / 산출세액: ${won(r.tax)}`,
-    `· 세액공제: 근로소득 ${won(r.empCredit)} + 연금 ${won(r.pensionCredit)} + 월세 ${won(r.rentCredit)} + 표준 ${won(r.stdCredit)}`,
+    `· 세액공제: 근로소득 ${won(r.empCredit)} + 연금 ${won(r.pensionCredit)} + 월세 ${won(r.rentCredit)} + 표준 ${won(r.stdCredit)} (적용 ${won(r.creditApplied)})`,
     `· 결정세액: ${won(r.finalTax)}`,
     `· 기납부세액: ${won(r.withheld)}${r.withheldIsAuto ? ' (자동 추정)' : ''}`,
     `· ${r.diff >= 0 ? '예상 환급액' : '예상 추가납부액'}: ${won(Math.abs(r.diff))} (국세) / 지방소득세 포함 ${won(Math.abs(r.diff) * 1.1)}`,
