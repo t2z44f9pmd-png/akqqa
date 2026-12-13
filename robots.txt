@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://t2z44f9pmd-png.github.io/yearend-calculators/sitemap.xml
