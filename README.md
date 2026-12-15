@@ -13,6 +13,7 @@
 | `index.html` | 계산기 전체 (UI + 계산 로직). 이 파일 하나로 사이트가 완성됩니다. |
 | `robots.txt` | 검색엔진 수집 허용 + sitemap 위치 |
 | `sitemap.xml` | 검색엔진용 사이트맵 |
+| `og-image.png` | 공유 미리보기 이미지(OG·트위터, 1200×630). `tools/make_og.py`로 생성 |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리를 건너뛰어 파일을 그대로 배포 |
 | `tests/verify_calc.py` | 계산 로직 검증 스크립트 (`python3 tests/verify_calc.py`) |
 
@@ -86,8 +87,20 @@ gh api --method POST /repos/t2z44f9pmd-png/akqqa/pages -f 'source[branch]=main' 
 
 반영까지 1~2분 걸리며, `gh api /repos/t2z44f9pmd-png/akqqa/pages` 로 상태(`status: built`)를 확인할 수 있습니다.
 
-## 검색 노출 팁
+## 검색 노출·광고 연결 체크리스트
 
+사이트 안에서 끝낼 수 있는 것은 모두 넣어 두었습니다(아래 표 ✓). 남은 것은 **계정 로그인이 필요한 단계**입니다.
+
+| 항목 | 상태 | 필요한 것 |
+| --- | --- | --- |
+| `robots.txt` · `sitemap.xml` · canonical · OG/Twitter · JSON-LD(WebApplication·FAQPage) | ✓ 완료 | — |
+| Google Search Console 등록 | ⏳ 사용자 | Google 로그인 → <https://search.google.com/search-console> → “URL 접두어” 방식으로 `https://t2z44f9pmd-png.github.io/akqqa/` 추가 → HTML 태그 확인 시 받은 `<meta name="google-site-verification" …>`를 `index.html` `<head>`에 붙이기(또는 파일 업로드) → 색인 생성 → `sitemap.xml` 제출 |
+| 네이버 서치어드바이저 등록 | ⏳ 사용자 | 네이버 로그인 → <https://searchadvisor.naver.com> → 사이트 등록 → `naver-site-verification` 메타태그를 `<head>`에 붙이기 → `robots.txt`·`sitemap.xml` 제출 → “웹페이지 수집” 요청 |
+| Google AdSense (애드센스) | ⏳ 사용자 | <https://adsense.google.com> 로그인 → 사이트 추가(`t2z44f9pmd-png.github.io`) → 소유 확인 → 승인 후 `ca-pub-…`·`data-ad-slot`을 `index.html` 주석 자리에 넣기 |
+| 카카오 AdFit | ⏳ 사용자 | <https://adfit.kakao.com> 카카오 계정 로그인 → 매체 등록 → 광고 단위 ID를 주석 자리에 넣기 |
+
+- 광고를 넣은 뒤에는 사이트의 `개인정보처리방침`(AdSense는 필수)·쿠키 동의 문구를 먼저 고칩니다.
 - Google Search Console·네이버 서치어드바이저에 사이트를 등록하고 `sitemap.xml`을 제출하세요.
 - 색인 요청 후 “연차수당 계산기”, “연말정산 환급액 계산기” 같은 검색어로 노출되기까지 보통 며칠~수 주가 걸립니다.
 - 사이트맵·canonical URL은 `https://t2z44f9pmd-png.github.io/akqqa/` 기준으로 작성되어 있습니다. 도메인을 바꾸면 세 곳(`canonical`, `og:url`, `sitemap.xml`)을 함께 수정하세요.
+- 공유 미리보기 이미지는 `og-image.png`(1200×630)이며 `tools/make_og.py`로 다시 만들 수 있습니다.
